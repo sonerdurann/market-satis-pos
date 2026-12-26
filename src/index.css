@@ -1,0 +1,262 @@
+@import "tailwindcss";
+
+/* Till screens are often short (1366x768, 1024x700): compact the POS so the cart stays visible. */
+@custom-variant short (@media (max-height: 920px));
+
+/* Tailwind v4: .dark class'ını dark variant olarak tanımla */
+@variant dark (&:is(.dark *));
+
+@theme {
+  --font-sans: "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "Consolas", "Courier New", ui-monospace, monospace;
+
+  /* Editorial Palette — fallbacks, overridden by JS theme system */
+  --color-editorial-bg: #FBFBFD;
+  --color-editorial-text: #1D1D1F;
+  --color-editorial-accent: #F5F5F7;
+  --color-editorial-border: #E5E7EB;
+
+  --color-brand-black: #1D1D1F;
+  --color-brand-gray: #F5F5F7;
+  --color-brand-border: #E5E7EB;
+}
+
+:root {
+  --theme-primary: #1D1D1F;
+  --theme-primary-hover: #333336;
+  --theme-primary-text: #FFFFFF;
+  --theme-secondary: #F5F5F7;
+  --theme-secondary-hover: #E8E8EA;
+  --theme-accent: #3B82F6;
+  --theme-sidebar-bg: #FFFFFF;
+  --theme-sidebar-text: #6B7280;
+  --theme-sidebar-active: #1D1D1F;
+  --theme-sidebar-active-text: #FFFFFF;
+  --theme-header-bg: #FFFFFF;
+  --theme-card-bg: #FFFFFF;
+  --theme-body-bg: #FBFBFD;
+  --theme-border: #E5E7EB;
+  --theme-text: #1D1D1F;
+  --theme-text-muted: #6B7280;
+  --theme-success: #10B981;
+  --theme-warning: #F59E0B;
+  --theme-danger: #EF4444;
+}
+
+body {
+  font-family: var(--theme-font-family, var(--font-sans));
+  background-color: var(--theme-body-bg);
+  color: var(--theme-text);
+}
+
+/* ─── Tema: Dinamik border-radius ─── */
+.rounded-sm  { border-radius: var(--theme-radius-sm,  4px)  !important; }
+.rounded-md  { border-radius: var(--theme-radius,     8px)  !important; }
+.rounded-lg  { border-radius: var(--theme-radius-lg,  12px) !important; }
+.rounded-xl  { border-radius: var(--theme-radius-xl,  16px) !important; }
+.rounded-2xl { border-radius: var(--theme-radius-2xl, 20px) !important; }
+.rounded-full{ border-radius: var(--theme-radius-full,999px)!important; }
+.rounded     { border-radius: var(--theme-radius-sm,  6px)  !important; }
+
+/* ─── Kompakt Yoğunluk Modu ─── */
+[data-density="compact"] .p-4  { padding: 0.625rem !important; }
+[data-density="compact"] .p-5  { padding: 0.875rem !important; }
+[data-density="compact"] .p-6  { padding: 1rem     !important; }
+[data-density="compact"] .px-4 { padding-left: 0.75rem !important; padding-right: 0.75rem !important; }
+[data-density="compact"] .px-6 { padding-left: 1rem    !important; padding-right: 1rem    !important; }
+[data-density="compact"] .py-3 { padding-top: 0.5rem  !important; padding-bottom: 0.5rem  !important; }
+[data-density="compact"] .gap-4{ gap: 0.625rem !important; }
+[data-density="compact"] .gap-5{ gap: 0.875rem !important; }
+[data-density="compact"] .gap-6{ gap: 1rem     !important; }
+[data-density="compact"] .space-y-4 > * + * { margin-top: 0.5rem !important; }
+[data-density="compact"] .space-y-5 > * + * { margin-top: 0.75rem !important; }
+[data-density="compact"] .space-y-6 > * + * { margin-top: 1rem !important; }
+[data-density="compact"] .text-3xl { font-size: 1.5rem !important; }
+[data-density="compact"] .text-2xl { font-size: 1.25rem !important; }
+
+/* ─── Responsive: Tablo taşmaları ─── */
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table { min-width: 100%; }
+
+html.dark body {
+  background-color: var(--theme-body-bg);
+  color: var(--theme-text);
+}
+
+* {
+  scrollbar-width: thin;
+}
+
+/* Yazdır: sadece aktif print hedefini bas, geri kalanı gizle */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  /* Termal fiş */
+  #thermal-receipt-paper,
+  #thermal-receipt-paper * {
+    visibility: visible;
+  }
+  #thermal-receipt-paper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 80mm;
+    padding: 8px;
+    background: white !important;
+    color: black !important;
+    font-size: 11px;
+    font-family: 'Courier New', monospace;
+  }
+
+  /* Barkod etiketi */
+  #printable-thermal-label,
+  #printable-thermal-label * {
+    visibility: visible;
+  }
+  #printable-thermal-label {
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: white !important;
+    color: black !important;
+  }
+
+  /* Raporlar yazdırma — sadece POS/barkod ekranında bu id yoktur */
+  #reports-module-container,
+  #reports-module-container * {
+    visibility: visible;
+  }
+  #reports-module-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: white !important;
+    color: black !important;
+    padding: 10px;
+    font-size: 10px;
+    overflow: visible;
+  }
+}
+
+/* ─── Tema Renk Override'ları ───
+   Tailwind'in sabit renk class'larını CSS custom property'lere bağlar.
+   Böylece tema değiştiğinde tüm butonlar, kartlar, badge'ler otomatik güncellenir. */
+
+/* Ana aksiyon butonları: blue → accent */
+.bg-blue-600 { background-color: var(--theme-accent) !important; }
+.bg-blue-700 { background-color: var(--theme-primary) !important; }
+.bg-blue-500 { background-color: var(--theme-accent) !important; }
+.bg-blue-50 { background-color: var(--theme-secondary) !important; }
+.bg-blue-100 { background-color: var(--theme-secondary) !important; }
+.hover\:bg-blue-700:hover { background-color: var(--theme-primary-hover) !important; }
+.hover\:bg-blue-600:hover { background-color: var(--theme-accent) !important; }
+.hover\:bg-blue-800:hover { background-color: var(--theme-primary) !important; }
+.text-blue-600 { color: var(--theme-accent) !important; }
+.text-blue-700 { color: var(--theme-primary) !important; }
+.text-blue-500 { color: var(--theme-accent) !important; }
+.text-blue-800 { color: var(--theme-primary) !important; }
+.border-blue-200 { border-color: var(--theme-border) !important; }
+.border-blue-500 { border-color: var(--theme-accent) !important; }
+.ring-blue-500 { --tw-ring-color: var(--theme-accent) !important; }
+
+/* Yeşil başarı butonları: emerald/green → success */
+.bg-emerald-600 { background-color: var(--theme-success) !important; }
+.bg-emerald-500 { background-color: var(--theme-success) !important; }
+.bg-emerald-50 { background-color: color-mix(in srgb, var(--theme-success) 10%, white) !important; }
+.bg-emerald-100 { background-color: color-mix(in srgb, var(--theme-success) 15%, white) !important; }
+.hover\:bg-emerald-700:hover { background-color: color-mix(in srgb, var(--theme-success) 85%, black) !important; }
+.hover\:bg-emerald-600:hover { background-color: var(--theme-success) !important; }
+.text-emerald-600 { color: var(--theme-success) !important; }
+.text-emerald-700 { color: var(--theme-success) !important; }
+.text-emerald-500 { color: var(--theme-success) !important; }
+.border-emerald-200 { border-color: color-mix(in srgb, var(--theme-success) 30%, white) !important; }
+.bg-green-600 { background-color: var(--theme-success) !important; }
+.bg-green-500 { background-color: var(--theme-success) !important; }
+.bg-green-50 { background-color: color-mix(in srgb, var(--theme-success) 10%, white) !important; }
+.bg-green-100 { background-color: color-mix(in srgb, var(--theme-success) 15%, white) !important; }
+.hover\:bg-green-700:hover { background-color: color-mix(in srgb, var(--theme-success) 85%, black) !important; }
+.hover\:bg-green-600:hover { background-color: var(--theme-success) !important; }
+.text-green-600 { color: var(--theme-success) !important; }
+.text-green-700 { color: var(--theme-success) !important; }
+.text-green-500 { color: var(--theme-success) !important; }
+
+/* Mor/indigo: → accent */
+.bg-indigo-600 { background-color: var(--theme-accent) !important; }
+.bg-indigo-500 { background-color: var(--theme-accent) !important; }
+.bg-indigo-50 { background-color: var(--theme-secondary) !important; }
+.bg-indigo-100 { background-color: var(--theme-secondary) !important; }
+.hover\:bg-indigo-700:hover { background-color: var(--theme-primary) !important; }
+.hover\:bg-indigo-600:hover { background-color: var(--theme-accent) !important; }
+.text-indigo-600 { color: var(--theme-accent) !important; }
+.text-indigo-700 { color: var(--theme-accent) !important; }
+
+.bg-purple-600 { background-color: var(--theme-accent) !important; }
+.bg-purple-500 { background-color: var(--theme-accent) !important; }
+.bg-purple-50 { background-color: var(--theme-secondary) !important; }
+.bg-purple-100 { background-color: var(--theme-secondary) !important; }
+.hover\:bg-purple-700:hover { background-color: var(--theme-primary) !important; }
+.text-purple-600 { color: var(--theme-accent) !important; }
+.text-purple-700 { color: var(--theme-accent) !important; }
+
+/* Sky/teal: → accent varyantları */
+.bg-sky-600 { background-color: var(--theme-accent) !important; }
+.bg-sky-500 { background-color: var(--theme-accent) !important; }
+.bg-sky-50 { background-color: var(--theme-secondary) !important; }
+.bg-sky-100 { background-color: var(--theme-secondary) !important; }
+.hover\:bg-sky-700:hover { background-color: var(--theme-primary) !important; }
+.text-sky-600 { color: var(--theme-accent) !important; }
+.text-sky-700 { color: var(--theme-accent) !important; }
+
+.bg-teal-600 { background-color: var(--theme-accent) !important; }
+.bg-teal-500 { background-color: var(--theme-accent) !important; }
+.bg-teal-50 { background-color: var(--theme-secondary) !important; }
+.hover\:bg-teal-700:hover { background-color: var(--theme-primary) !important; }
+.text-teal-600 { color: var(--theme-accent) !important; }
+.text-teal-700 { color: var(--theme-accent) !important; }
+
+/* Kartlar ve arka planlar */
+.bg-white { background-color: var(--theme-card-bg) !important; }
+.dark .dark\:bg-slate-800 { background-color: var(--theme-card-bg) !important; }
+.dark .dark\:bg-slate-900 { background-color: var(--theme-sidebar-bg) !important; }
+.dark .dark\:bg-slate-950 { background-color: var(--theme-body-bg) !important; }
+.dark .dark\:bg-slate-950\/40 { background-color: var(--theme-body-bg) !important; }
+
+/* Kenarlıklar */
+.border-gray-200 { border-color: var(--theme-border) !important; }
+.border-gray-300 { border-color: var(--theme-border) !important; }
+.dark .dark\:border-slate-700 { border-color: var(--theme-border) !important; }
+.dark .dark\:border-slate-800 { border-color: var(--theme-border) !important; }
+
+/* Metin renkleri */
+.text-gray-800 { color: var(--theme-text) !important; }
+.text-gray-900 { color: var(--theme-text) !important; }
+.text-gray-700 { color: var(--theme-text) !important; }
+.text-gray-600 { color: var(--theme-text-muted) !important; }
+.text-gray-500 { color: var(--theme-text-muted) !important; }
+.text-gray-400 { color: color-mix(in srgb, var(--theme-text-muted) 70%, transparent) !important; }
+.dark .dark\:text-slate-100 { color: var(--theme-text) !important; }
+.dark .dark\:text-slate-200 { color: var(--theme-text) !important; }
+.dark .dark\:text-slate-300 { color: var(--theme-text-muted) !important; }
+.dark .dark\:text-slate-400 { color: var(--theme-text-muted) !important; }
+.dark .dark\:text-white { color: var(--theme-text) !important; }
+
+/* Focus ring'leri */
+.focus\:ring-blue-500:focus { --tw-ring-color: var(--theme-accent) !important; }
+.focus\:border-blue-500:focus { border-color: var(--theme-accent) !important; }
+
+/* Scrollbar tema uyumu */
+* {
+  scrollbar-color: color-mix(in srgb, var(--theme-text-muted) 40%, transparent) var(--theme-body-bg);
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+

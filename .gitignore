@@ -1,0 +1,22 @@
+node_modules/
+build/*
+!build/installer.nsh
+dist/
+release/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+.claude/
+lisans.md
+scripts/licenses.csv
+certs/
+*.pfx
+*.p12
+
+# Internal QA audit output (contains security findings)
+qa-audit/
+
+# LinkedIn share assets (local only)
+linkedin/
