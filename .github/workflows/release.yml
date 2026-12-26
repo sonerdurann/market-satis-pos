@@ -1,0 +1,40 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm run ci
+      - run: npx electron-builder --win --x64 --publish=never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      - name: Publish release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $version = $env:GITHUB_REF_NAME.TrimStart('v')
+          $asset = "release/MarketPOS-Setup-$version.exe"
+          Copy-Item "release/MarketPOS Setup $version.exe" $asset
+          $hash = (Get-FileHash $asset -Algorithm SHA256).Hash
+          $notes = @"
+          Windows 10/11 (64 bit) kurulum dosyası.
+
+          Dosya dijital olarak imzalı değildir. Windows SmartScreen uyarısı çıkarsa **Ek bilgi → Yine de çalıştır** seçeneğini kullanın.
+
+          SHA-256: ``$hash``
+          "@
+          gh release create $env:GITHUB_REF_NAME $asset --title "Market POS $version" --notes $notes

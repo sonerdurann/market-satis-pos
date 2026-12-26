@@ -12,6 +12,12 @@
 
 Satış, stok, veresiye, kasa ve raporlar tek uygulamada. Sunucu ve abonelik gerekmez; veriler bilgisayarınızda kalır.
 
+## ⬇️ İndir ve Kur (Windows)
+
+**[Son sürümü indirin](https://github.com/sonerdurann/market-satis-pos/releases/latest)** → `MarketPOS-Setup-x.y.z.exe` dosyasını çalıştırın.
+
+Dosya imzalı olmadığı için Windows SmartScreen uyarı verebilir: **Ek bilgi → Yine de çalıştır**.
+
 ## Ekran Görüntüleri
 
 | Yönetim paneli | Ürün yönetimi |
@@ -41,7 +47,7 @@ Satış, stok, veresiye, kasa ve raporlar tek uygulamada. Sunucu ve abonelik ger
 - Şifreli yedekleme ve geri yükleme
 - Farklı görünüm temaları ve koyu mod
 
-## Kurulum
+## Kaynaktan Çalıştırma
 
 Gereksinimler: Windows 10/11 ve [Node.js 22](https://nodejs.org/) veya üzeri.
 
